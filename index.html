@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НПД Док — Калькулятор самозанятого, счёт, акт, договор и неустойка PDF</title>
+  <meta name="description" content="Бесплатный калькулятор налога самозанятого (4% и 6%), лимита 2,4 млн ₽, неустойки за просрочку и генератор комплекта Счёт + Акт + Договор в браузере без регистрации.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://npddok.ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="НПД Док">
+  <meta property="og:title" content="НПД Док — Калькулятор самозанятого, счёт, акт, договор и неустойка PDF">
+  <meta property="og:description" content="Калькулятор налога НПД (4% и 6%), контроль лимита 2,4 млн ₽, генератор комплекта Счёт + Акт + Договор и расчёт неустойки по ЗоЗПП прямо в браузере.">
+  <meta property="og:url" content="https://npddok.ru/">
+  <meta property="og:image" content="https://npddok.ru/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="НПД Док — Калькулятор самозанятого, счёт, акт и договор">
+  <meta name="twitter:description" content="Расчёт налога 4%/6%, лимита 2,4 млн ₽, неустойки и готовые документы PDF A4 локально в браузере.">
+  <meta name="twitter:image" content="https://npddok.ru/og-cover.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "НПД Док",
+    "url": "https://npddok.ru/",
+    "description": "Онлайн-калькулятор налога самозанятого (4% и 6%), контроля лимита 2,4 млн ₽, генератор комплекта Счёт + Акт + Договор и калькулятор неустойки с претензией.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ru-RU",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="НПД Док — на главную">
+        <span class="brand-mark" aria-hidden="true">НП</span>
+        <span class="brand-text">
+          <strong>НПД Док</strong>
+          <small>Финтех-утилиты для НПД и ИП</small>
+        </span>
+      </a>
+      <span class="privacy-badge" title="Данные не отправляются на сервер">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="hide-xs">Локально в браузере</span>
+        <span class="show-xs">Локально</span>
+      </span>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <section class="hero-grid">
+      <div class="hero">
+        <span class="hero-eyebrow">Инструменты без регистрации</span>
+        <h1>Калькулятор налога самозанятого, счёт, акт и договор — за 1 минуту</h1>
+        <p class="hero-sub">
+          Посчитайте налог 4% / 6%, проверьте лимит 2,4 млн ₽ и соберите готовый пакет
+          <strong>Счёт + Акт + Договор</strong> или <strong>Претензию</strong> прямо в браузере.
+        </p>
+        <ul class="trust-strip" aria-label="Преимущества сервиса">
+          <li><span class="trust-icon" aria-hidden="true">✓</span> Без регистрации</li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span> 0 ПДн на сервере</li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span> Чек НПД при оплате</li>
+        </ul>
+      </div>
+
+      <aside class="hero-stat-card" aria-label="Сводка режима НПД">
+        <span class="eyebrow">Режим НПД · 2027</span>
+        <div class="hero-stat-row">
+          <div><strong class="num">4% / 6%</strong><span>базовая ставка</span></div>
+          <div><strong class="num">2,4 млн</strong><span>лимит в год</span></div>
+          <div><strong class="num">A4 PDF</strong><span>за 1 минуту</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="tabs-shell">
+      <nav class="tabs" role="tablist" aria-label="Инструменты">
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="calc">
+          <span class="hide-xs">Калькулятор НПД</span>
+          <span class="show-xs">Налог</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="docs">
+          <span class="hide-xs">Счёт + Акт + Договор</span>
+          <span class="show-xs">Счёт и акт</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="claim">
+          <span class="hide-xs">Неустойка и претензия</span>
+          <span class="show-xs">Претензия</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- TAB 1: КАЛЬКУЛЯТОР НПД -->
+    <section class="panel is-active" id="panel-calc" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Калькулятор налога самозанятого</h2>
+            <p class="muted">Считает сумму «на руки» или сумму к выставлению заказчику с учётом вычета НПД.</p>
+          </div>
+
+          <div class="field">
+            <label for="npd-amount">Сумма (₽)</label>
+            <input id="npd-amount" class="input-money" type="number" inputmode="decimal" min="0" step="100" value="50000" placeholder="Например, 50000">
+            <div class="preset-row" aria-label="Быстрый выбор суммы">
+              <button type="button" class="preset-chip" data-preset-npd="15000">15 000</button>
+              <button type="button" class="preset-chip" data-preset-npd="30000">30 000</button>
+              <button type="button" class="preset-chip is-active" data-preset-npd="50000">50 000</button>
+              <button type="button" class="preset-chip" data-preset-npd="100000">100 000</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">От кого приходит оплата</span>
+            <div class="segmented" role="group" aria-label="Ставка налога">
+              <button type="button" class="seg-btn is-active" data-rate="4">Физлицо · 4%</button>
+              <button type="button" class="seg-btn" data-rate="6">Юрлицо / ИП · 6%</button>
+            </div>
+            <p class="field-hint" id="npd-rate-hint">Оплата от физлица — ставка 4% (с налоговым вычетом 10 000 ₽ фактически 3%).</p>
+          </div>
+
+          <div class="field">
+            <span class="label">Что посчитать</span>
+            <div class="segmented" role="group" aria-label="Режим расчёта">
+              <button type="button" class="seg-btn is-active" data-mode="gross">Налог с суммы</button>
+              <button type="button" class="seg-btn" data-mode="net">Хочу на руки</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="npd-bonus">Остаток вычета (₽)</label>
+              <input id="npd-bonus" type="number" inputmode="decimal" min="0" max="10000" step="100" value="0" placeholder="до 10 000">
+              <p class="field-hint">ФНС даёт 10 000 ₽ при регистрации.</p>
+            </div>
+
+            <div class="field">
+              <label for="npd-earned">Заработано за год (₽)</label>
+              <input id="npd-earned" type="number" inputmode="decimal" min="0" step="1000" value="350000" placeholder="0">
+              <p class="field-hint">Общий лимит НПД — 2,4 млн ₽/год.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-result">
+          <span class="eyebrow">Результат расчёта</span>
+          <div class="result-main">
+            <span class="result-label" id="npd-main-label">Вы получите на руки</span>
+            <strong class="result-value num" id="npd-main-value">48 000 ₽</strong>
+          </div>
+
+          <div class="kv-list">
+            <div class="kv-row">
+              <span>Выставить в счёте / чеке</span>
+              <strong class="num" id="npd-invoice-sum">50 000 ₽</strong>
+            </div>
+            <div class="kv-row">
+              <span>Налог НПД (<span class="num" id="npd-effective-rate">4,0%</span>)</span>
+              <strong class="num" id="npd-tax-sum">2 000 ₽</strong>
+            </div>
+            <div class="kv-row">
+              <span>Использовано вычета</span>
+              <strong class="num" id="npd-bonus-used">0 ₽</strong>
+            </div>
+          </div>
+
+          <div class="limit-box">
+            <div class="limit-head">
+              <span>Остаток лимита НПД</span>
+              <strong class="num" id="npd-limit-left">2 000 000 ₽</strong>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-bar" id="npd-limit-bar"></div>
+              </div>
+              <div class="progress-ticks" aria-hidden="true">
+                <span>0%</span><span>50%</span><span>75%</span><span>100%</span>
+              </div>
+            </div>
+            <p class="limit-note" id="npd-limit-note">После этой оплаты: 400 000 из 2 400 000 ₽ (16,7%).</p>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-to-docs">
+              Сделать счёт и акт на эту сумму →
+            </button>
+            <button type="button" class="btn btn-outline btn-rko-hint" id="btn-rko-hint" hidden>
+              Сравнить бесплатные счета ИП и РКО ↓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Расчёт носит справочный характер. Перед оплатой сверяйте итоговую сумму в официальном приложении ФНС «Мой налог».
+      </p>
+    </section>
+
+    <!-- TAB 2: ГЕНЕРАТОР СЧЁТ + АКТ + ДОГОВОР -->
+    <section class="panel" id="panel-docs" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Комплект: Счёт + Акт + Договор</h2>
+            <p class="muted">Реквизиты сохраняются в вашем браузере — не нужно вводить ИНН заново.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="doc-num">Номер документа</label>
+              <input id="doc-num" type="text" value="14" maxlength="20">
+            </div>
+            <div class="field">
+              <label for="doc-date">Дата</label>
+              <input id="doc-date" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="doc-seller">Исполнитель (ФИО самозанятого)</label>
+            <input id="doc-seller" type="text" maxlength="120" placeholder="Иванов Иван Иванович" value="Иванов Иван Иванович">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="doc-seller-inn">ИНН исполнителя</label>
+              <input id="doc-seller-inn" type="text" inputmode="numeric" maxlength="12" placeholder="12 цифр" value="770012345678">
+            </div>
+            <div class="field">
+              <label for="doc-city">Город</label>
+              <input id="doc-city" type="text" value="Москва" maxlength="40">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="doc-buyer">Заказчик (ИП / ООО / ФИО)</label>
+            <input id="doc-buyer" type="text" maxlength="120" placeholder="ООО «Пример»" value="ООО «Пример»">
+          </div>
+
+          <div class="field">
+            <label for="doc-buyer-inn">ИНН заказчика</label>
+            <input id="doc-buyer-inn" type="text" inputmode="numeric" maxlength="12" placeholder="10 или 12 цифр" value="7701987654">
+          </div>
+
+          <div class="field">
+            <label for="doc-service">Наименование услуги / работы</label>
+            <textarea id="doc-service" rows="2" maxlength="240">Разработка дизайн-макета посадочной страницы</textarea>
+          </div>
+
+          <div class="field">
+            <label for="doc-sum">Сумма оплаты (₽)</label>
+            <input id="doc-sum" class="input-money" type="number" inputmode="decimal" min="0" step="100" value="50000">
+            <div class="preset-row" aria-label="Быстрый выбор суммы документа">
+              <button type="button" class="preset-chip" data-preset-doc="15000">15 000</button>
+              <button type="button" class="preset-chip" data-preset-doc="30000">30 000</button>
+              <button type="button" class="preset-chip" data-preset-doc="50000">50 000</button>
+              <button type="button" class="preset-chip" data-preset-doc="100000">100 000</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="doc-requisites">Банк / номер счёта или телефона для оплаты</label>
+            <input id="doc-requisites" type="text" maxlength="160" value="СБП +7 999 000-00-00 (Т-Банк)">
+            <div class="field-meta-row">
+              <span class="field-hint">Сохраняется только на этом устройстве.</span>
+              <button type="button" class="btn-clear-profile" id="btn-clear-profile">Очистить мои реквизиты</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-preview">
+          <div class="preview-toolbar">
+            <div class="segmented" role="group" aria-label="Тип документа">
+              <button type="button" class="seg-btn is-active" data-docview="invoice">Счёт</button>
+              <button type="button" class="seg-btn" data-docview="act">Акт</button>
+              <button type="button" class="seg-btn" data-docview="contract">Договор</button>
+            </div>
+          </div>
+
+          <div class="paper-stage">
+            <article class="paper" id="doc-paper" aria-live="polite">
+              <div class="paper-stamp" aria-hidden="true">ЧЕРНОВИК</div>
+              <div class="watermark" aria-hidden="true">ОБРАЗЕЦ</div>
+              <div id="doc-paper-content"></div>
+            </article>
+          </div>
+
+          <div class="compare-strip" aria-label="Сравнение бесплатного и чистого PDF">
+            <div class="compare-col">
+              <span class="cmp-tag">Бесплатно</span>
+              <p>Водяной знак «ОБРАЗЕЦ» — для проверки</p>
+            </div>
+            <div class="compare-col compare-pro">
+              <span class="cmp-tag cmp-tag-pro">За 149 ₽</span>
+              <p>1. Счёт · 2. Акт · 3. Договор — чистый A4</p>
+            </div>
+          </div>
+
+          <div class="pay-box">
+            <div class="pay-copy">
+              <span class="pay-badge">Дешевле юриста в 10 раз</span>
+              <strong>Чистый пакет PDF без водяного знака</strong>
+              <ul class="pay-perks">
+                <li>✓ Счёт + Акт + Договор сразу с вашими реквизитами</li>
+                <li>✓ Бесплатная правка данных перед скачиванием</li>
+                <li>✓ Разовая оплата без подписки · официальный чек НПД</li>
+              </ul>
+            </div>
+            <div class="pay-action">
+              <span class="pay-price num">149 ₽</span>
+              <button type="button" class="btn btn-pay" data-pay-title="Пакет «Счёт + Акт + Договор» (PDF)" data-pay-price="149">
+                Скачать чистый PDF
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" id="btn-print-sample">
+            Распечатать образец с водяным знаком
+          </button>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Шаблоны носят информационный характер и не являются юридической консультацией. Перед подписанием проверьте реквизиты и условия сделки.
+      </p>
+    </section>
+
+    <!-- TAB 3: КАЛЬКУЛЯТОР НЕУСТОЙКИ И ПРЕТЕНЗИЯ -->
+    <section class="panel" id="panel-claim" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Калькулятор неустойки и претензия</h2>
+            <p class="muted">Расчёт просрочки возврата денег (1% в день по ст. 23 ЗоЗПП) или договорной пени и черновик претензии.</p>
+          </div>
+
+          <div class="field">
+            <label for="claim-amount">Сумма долга / товара (₽)</label>
+            <input id="claim-amount" class="input-money" type="number" inputmode="decimal" min="0" step="100" value="18500">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="claim-start">Начало просрочки</label>
+              <input id="claim-start" type="date">
+            </div>
+            <div class="field">
+              <label for="claim-end">Дата расчёта</label>
+              <input id="claim-end" type="date">
+            </div>
+          </div>
+          <p class="field-warning" id="claim-date-warning" role="alert" hidden>
+            Дата начала просрочки позже даты расчёта — проверьте выбранный период.
+          </p>
+
+          <div class="field">
+            <label for="claim-rate">Ставка неустойки (% в день)</label>
+            <input id="claim-rate" type="number" inputmode="decimal" min="0.01" max="5" step="0.1" value="1">
+          </div>
+
+          <label class="checkbox-row">
+            <input id="claim-cap" type="checkbox" checked>
+            <span>Ограничить сумму неустойки стоимостью товара / долга (правило ЗоЗПП)</span>
+          </label>
+
+          <div class="field">
+            <label for="claim-from">От кого (ФИО / ИП)</label>
+            <input id="claim-from" type="text" maxlength="120" value="Петров Алексей Сергеевич">
+          </div>
+
+          <div class="field">
+            <label for="claim-to">Кому (Продавец / Заказчик)</label>
+            <input id="claim-to" type="text" maxlength="120" value="ООО «Магазин Техники»">
+          </div>
+
+          <div class="field">
+            <label for="claim-reason">Суть требования</label>
+            <input id="claim-reason" type="text" maxlength="240" value="Возврат оплаты за товар ненадлежащего качества">
+          </div>
+        </div>
+
+        <div class="card card-preview">
+          <div class="claim-summary">
+            <div>
+              <span class="eyebrow">Дней просрочки</span>
+              <strong class="num" id="claim-days">0</strong>
+            </div>
+            <div>
+              <span class="eyebrow">Неустойка</span>
+              <strong class="num" id="claim-penalty">0 ₽</strong>
+            </div>
+            <div class="claim-total-box">
+              <span class="eyebrow">Итого к возврату</span>
+              <strong class="num" id="claim-total">18 500 ₽</strong>
+            </div>
+          </div>
+
+          <div class="paper-stage">
+            <article class="paper" aria-live="polite">
+              <div class="paper-stamp" aria-hidden="true">ЧЕРНОВИК</div>
+              <div class="watermark" aria-hidden="true">ОБРАЗЕЦ</div>
+              <div id="claim-paper-content"></div>
+            </article>
+          </div>
+
+          <div class="compare-strip">
+            <div class="compare-col">
+              <span class="cmp-tag">Бесплатно</span>
+              <p>Расчёт пени + образец с водяным знаком</p>
+            </div>
+            <div class="compare-col compare-pro">
+              <span class="cmp-tag cmp-tag-pro">За 290 ₽</span>
+              <p>1. Претензия · 2. Расчёт по дням — чистый A4</p>
+            </div>
+          </div>
+
+          <div class="pay-box">
+            <div class="pay-copy">
+              <span class="pay-badge">Вместо 2 000–5 000 ₽ у юриста</span>
+              <strong>Чистая претензия PDF + расчёт неустойки</strong>
+              <ul class="pay-perks">
+                <li>✓ Без водяного знака, готово к отправке</li>
+                <li>✓ Бесплатная правка реквизитов перед скачиванием</li>
+                <li>✓ Разовая оплата без подписки · официальный чек НПД</li>
+              </ul>
+            </div>
+            <div class="pay-action">
+              <span class="pay-price num">290 ₽</span>
+              <button type="button" class="btn btn-pay" data-pay-title="Претензия с расчётом неустойки (PDF)" data-pay-price="290">
+                Скачать чистый PDF
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" id="btn-print-claim">
+            Распечатать образец с водяным знаком
+          </button>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Сервис не является юридической консультацией и не гарантирует исход спора. Расчёт неустойки носит ориентировочный характер.
+      </p>
+    </section>
+
+    <!-- БЛОК CPA / РКО -->
+    <section class="cpa-section card" id="cpa-section" aria-labelledby="cpa-title">
+      <div class="cpa-head">
+        <div>
+          <span class="eyebrow">Полезно при росте дохода</span>
+          <h2 id="cpa-title">Работаете с юрлицами или приближаетесь к лимиту 2,4 млн ₽?</h2>
+          <p class="muted">Сравните бесплатное открытие счёта ИП и РКО. Ниже размещены партнёрские предложения.</p>
+        </div>
+      </div>
+      <div class="cpa-grid">
+        <div class="cpa-card">
+          <div class="cpa-card-top">
+            <span class="bank-mark bank-t">Т</span>
+            <span class="cpa-pill">Онлайн за 15 мин</span>
+          </div>
+          <strong>Т-Банк Бизнес</strong>
+          <p>Онлайн-регистрация ИП, счёт с бесплатным периодом и автоподготовка отчётности.</p>
+          <!-- При замене на боевую ссылку используйте target="_blank" rel="noopener noreferrer nofollow sponsored" и реальный erid ОРД -->
+          <button type="button" class="btn btn-outline btn-sm btn-block" data-cpa="Т-Банк Бизнес">Подробнее об условиях</button>
+          <span class="ad-meta">Реклама · АО «ТБанк» · erid: [токен ОРД]</span>
+        </div>
+        <div class="cpa-card">
+          <div class="cpa-card-top">
+            <span class="bank-mark bank-tochka">•</span>
+            <span class="cpa-pill">Для фрилансеров</span>
+          </div>
+          <strong>Точка Банк</strong>
+          <p>Удобный счёт для фрилансеров и микробизнеса, понятные переводы и налоги в одном окне.</p>
+          <!-- При замене на боевую ссылку используйте target="_blank" rel="noopener noreferrer nofollow sponsored" и реальный erid ОРД -->
+          <button type="button" class="btn btn-outline btn-sm btn-block" data-cpa="Точка Банк">Подробнее об условиях</button>
+          <span class="ad-meta">Реклама · ООО «Банк Точка» · erid: [токен ОРД]</span>
+        </div>
+        <div class="cpa-card">
+          <div class="cpa-card-top">
+            <span class="bank-mark bank-alfa">А</span>
+            <span class="cpa-pill">0 ₽ старт</span>
+          </div>
+          <strong>Альфа-Банк для бизнеса</strong>
+          <p>Быстрое открытие счёта и бесплатное обслуживание на базовом стартовом тарифе.</p>
+          <!-- При замене на боевую ссылку используйте target="_blank" rel="noopener noreferrer nofollow sponsored" и реальный erid ОРД -->
+          <button type="button" class="btn btn-outline btn-sm btn-block" data-cpa="Альфа-Банк для бизнеса">Подробнее об условиях</button>
+          <span class="ad-meta">Реклама · АО «АЛЬФА-БАНК» · erid: [токен ОРД]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОРОТКИЙ FAQ -->
+    <section class="faq-section card" id="faq" aria-labelledby="faq-title">
+      <span class="eyebrow">Частые вопросы</span>
+      <h2 id="faq-title">Как работает сервис «НПД Док»</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Куда отправляются мои ИНН, ФИО и суммы?</summary>
+          <p>Никуда. Все расчёты и шаблоны документов формируются локально в вашем браузере. Реквизиты хранятся только в памяти устройства и удаляются кнопкой «Очистить мои реквизиты».</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как учитывается налоговый вычет 10 000 ₽ в калькуляторе?</summary>
+          <p>При ставке 4% (оплата от физлиц) вычет снижает налог до 3%, при ставке 6% (юрлица и ИП) — до 4%. Калькулятор автоматически списывает доступный остаток вычета с текущей суммы.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Что я получу после оплаты чистого PDF?</summary>
+          <p>Комплект документов формата A4 без водяного знака «ОБРАЗЕЦ», готовый к отправке заказчику, а также официальный чек НПД (422-ФЗ). Перед скачиванием реквизиты можно менять бесплатно.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как считается неустойка по ЗоЗПП?</summary>
+          <p>По ст. 23 Закона о защите прав потребителей начисляется 1% от стоимости товара за каждый день просрочки. При включённой галочке итоговая сумма неустойки ограничивается ценой товара.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2027 НПД Док · Инструменты расчёта и подготовки документов</span>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-legal="offer">Оферта</button>
+        <button type="button" class="link-btn" data-legal="privacy">Политика конфиденциальности</button>
+        <button type="button" class="link-btn" data-legal="disclaimer">Отказ от ответственности</button>
+      </div>
+      <nav class="footer-tools" aria-label="Отдельные страницы инструментов">
+        <a href="kalkulyator-samozanyatogo/">Калькулятор налога самозанятого (4% / 6%)</a>
+        <a href="schet-akt-dogovor-samozanyatogo/">Счёт, Акт и Договор для самозанятого</a>
+        <a href="kalkulyator-neustoyki-zozpp/">Калькулятор неустойки и претензия ЗоЗПП</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Заголовок</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="modal-ok">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE-БАННЕР (ПОД МЕТРИКУ / 152-ФЗ) -->
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление о cookies" hidden>
+    <p>
+      Мы используем технические файлы cookie и (после запуска аналитики) обезличенную статистику Яндекс Метрики для улучшения сервиса.
+      <button type="button" class="link-btn" data-legal="privacy">Подробнее</button>
+    </p>
+    <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Понятно</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
