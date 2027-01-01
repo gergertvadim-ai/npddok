@@ -36,13 +36,13 @@ window.NPD_DOCS_CONFIG = {
       advertiser: 'АО «ТБанк»'
     },
     'Точка Банк': {
-      url: '',
-      erid: '',
+      url: 'https://trk.ppdu.ru/click/xIzdOplj?erid=2SDnjdABGBD',
+      erid: '2SDnjdABGBD',
       advertiser: 'ООО «Банк Точка»'
     },
     'Альфа-Банк для бизнеса': {
-      url: '',
-      erid: '',
+      url: 'https://trk.ppdu.ru/click/RbEXK3qb?erid=2SDnjeBPX3q',
+      erid: '2SDnjeBPX3q',
       advertiser: 'АО «АЛЬФА-БАНК»'
     }
   }
