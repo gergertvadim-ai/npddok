@@ -20,22 +20,66 @@
   <meta name="twitter:title" content="НПД Док — Калькулятор самозанятого, счёт, акт и договор">
   <meta name="twitter:description" content="Расчёт налога 4%/6%, лимита 2,4 млн ₽, неустойки и готовые документы PDF A4 локально в браузере.">
   <meta name="twitter:image" content="https://npddok.ru/og-cover.png">
+    <meta name="robots" content="index, follow, max-snippet:-1">
+  <meta name="theme-color" content="#0f5c4e">
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "НПД Док",
-    "url": "https://npddok.ru/",
-    "description": "Онлайн-калькулятор налога самозанятого (4% и 6%), контроля лимита 2,4 млн ₽, генератор комплекта Счёт + Акт + Договор и калькулятор неустойки с претензией.",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "All",
-    "inLanguage": "ru-RU",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "RUB"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "НПД Док",
+        "url": "https://npddok.ru/",
+        "description": "Онлайн-калькулятор налога самозанятого (4% и 6%), контроля лимита 2,4 млн ₽, генератор комплекта Счёт + Акт + Договор и калькулятор неустойки с претензией.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ru-RU",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Куда отправляются мои ИНН, ФИО и суммы?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Никуда. Все расчёты и шаблоны документов формируются локально в вашем браузере. Реквизиты хранятся только в памяти устройства и удаляются кнопкой «Очистить мои реквизиты»."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как учитывается налоговый вычет 10 000 ₽ в калькуляторе?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "При ставке 4% (оплата от физлиц) вычет снижает налог до 3%, при ставке 6% (юрлица и ИП) — до 4%. Калькулятор автоматически списывает доступный остаток вычета с текущей суммы."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что я получу после оплаты чистого PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Комплект документов формата A4 без водяного знака «ОБРАЗЕЦ», готовый к отправке заказчику, а также официальный чек НПД (422-ФЗ). Перед скачиванием реквизиты можно менять бесплатно."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как считается неустойка по ЗоЗПП?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "По ст. 23 Закона о защите прав потребителей начисляется 1% от стоимости товара за каждый день просрочки. При включённой галочке итоговая сумма неустойки ограничивается ценой товара."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>

@@ -20,6 +20,9 @@
   <meta name="twitter:title" content="Калькулятор неустойки по ЗоЗПП (1% в день) и досудебная претензия PDF">
   <meta name="twitter:description" content="Онлайн-калькулятор неустойки за просрочку возврата денег (ст. 23 ЗоЗПП, 1% в день) с ограничением по цене товара и готовым черновиком претензии.">
   <meta name="twitter:image" content="https://npddok.ru/og-cover.png">
+    <meta name="robots" content="index, follow, max-snippet:-1">
+  <meta name="theme-color" content="#0f5c4e">
+  <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">
   {
@@ -53,6 +56,35 @@
             "position": 2,
             "name": "Калькулятор неустойки и претензия",
             "item": "https://npddok.ru/kalkulyator-neustoyki-zozpp/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Почему ставка по умолчанию 1% в день?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "По ст. 23 Закона о защите прав потребителей за просрочку возврата денег за некачественный товар начисляется неустойка 1% от его цены за каждый день просрочки."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Когда включать ограничение суммы неустойки?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В ряде споров по ЗоЗПП неустойка не может превышать стоимость самого товара или услуги. Вы можете включать и выключать это правило одной галочкой."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Считается ли дата, если начало просрочки позже даты расчёта?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет — сервис сразу покажет предупреждение о некорректном периоде и выставит 0 дней просрочки."
+            }
           }
         ]
       }
